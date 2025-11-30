@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Acesso Restrito | Phoenix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <img src="{{ url_for('static', filename='WykaserImperialStandard.webp') }}" alt="Phoenix" class="auth-logo">
+            
+            <h1 class="auth-title">IDENTIFICAÇÃO</h1>
+            <p class="auth-subtitle">Terminal de Acesso Seguro</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-msg">{{ messages[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div class="input-group">
+                    <label class="input-label">Usuário</label>
+                    <input type="text" name="username" required autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Senha de Acesso</label>
+                    <input type="password" name="password" required>
+                </div>
+
+                <button type="submit">Autenticar</button>
+            </form>
+
+            <div class="auth-footer">
+                Não possui credencial? <a href="{{ url_for('register') }}">Alistar-se</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

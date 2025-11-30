@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>{{ book.title }} | Classificado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .pdf-frame {
+            width: 80%;
+            height: 75vh;
+            border: 2px solid var(--phoenix-blood);
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            background: #111;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: var(--gold); margin-bottom: 10px;">{{ book.title }}</h1>
+        <p style="color: #888; margin-bottom: 20px;">{{ book.description }}</p>
+        
+        <embed src="{{ url_for('serve_file', filename=book.filename) }}" type="application/pdf" class="pdf-frame">
+        
+        <br>
+        <a href="{{ url_for('dashboard') }}" class="media-btn" style="padding: 10px 30px; font-size: 0.8rem;">Fechar Arquivo</a>
+    </div>
+</body>
+</html>

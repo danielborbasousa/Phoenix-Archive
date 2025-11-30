@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Novo Recruta | Phoenix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box" style="max-width: 450px;">
+            
+            <img src="{{ url_for('static', filename='WykaserImperialStandard.webp') }}" alt="Phoenix" class="auth-logo" style="width: 60px;">
+            
+            <h1 class="auth-title">ALISTAMENTO</h1>
+            <p class="auth-subtitle">Registro de Patente Militar</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-msg">{{ messages[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 2;">
+                        <label class="input-label">Nome Completo</label>
+                        <input type="text" name="real_name" required placeholder="Ex: Tsu Príncipe">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label class="input-label">Patente/Cargo</label>
+                        <input type="text" name="rank" required placeholder="Ex: General">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Usuário de Sistema</label>
+                    <input type="text" name="username" required placeholder="Login único">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Definir Senha</label>
+                    <input type="password" name="password" required>
+                </div>
+
+                <div class="input-group" style="margin-top: 25px; border: 1px dashed #333; padding: 10px;">
+                    <label class="input-label" style="color: #666;">Código de Comando (Opcional)</label>
+                    <input type="password" name="admin_code" placeholder="Apenas para Oficiais Superiores" 
+                           style="background: transparent; border: none; border-bottom: 1px solid #333; color: var(--phoenix-bright);">
+                </div>
+
+                <button type="submit">Registrar e Entrar</button>
+            </form>
+
+            <div class="auth-footer">
+                Já é um oficial? <a href="{{ url_for('login') }}">Acessar Terminal</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

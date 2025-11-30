@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Upload de Inteligência</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .upload-interface {
+            width: 500px;
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid var(--phoenix-blood);
+            box-shadow: 0 0 50px rgba(74, 4, 4, 0.3);
+            padding: 30px;
+            position: relative;
+        }
+        .upload-interface::before {
+            content: "SYSTEM: UPLOAD_MODE // SECURE";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--phoenix-blood);
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+        .file-drop {
+            border: 2px dashed #444;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .file-drop:hover {
+            border-color: var(--gold);
+            background: rgba(197, 160, 89, 0.1);
+        }
+        select, textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="upload-interface">
+            <h2 style="color: var(--gold); margin-top: 0;">NOVO ARQUIVO</h2>
+            <p style="color: #888; font-size: 0.9rem;">Insira PDFs para a Biblioteca ou Imagens/Vídeos para a Mídia.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="text" name="title" placeholder="Nome do Arquivo" required>
+                
+                <textarea name="description" rows="3" placeholder="Descrição ou Anotações Táticas"></textarea>
+
+                <div class="file-drop">
+                    <label for="file" style="cursor: pointer;">
+                        <span style="font-size: 2rem;">📂</span><br>
+                        <span style="color: var(--gold)">Clique para selecionar arquivo</span><br>
+                        <small style="color: #666">(PDF, JPG, PNG, MP4)</small>
+                    </label>
+                    <input type="file" name="file" id="file" required style="display: none;" onchange="document.querySelector('.file-drop span:nth-child(3)').innerText = this.files[0].name">
+                </div>
+
+                <button type="submit">ENVIAR PARA O SERVIDOR</button>
+            </form>
+            <br>
+            <center>
+                <a href="{{ url_for('dashboard') }}" style="color: #666; text-decoration: none;">[ CANCELAR OPERAÇÃO ]</a>
+            </center>
+        </div>
+    </div>
+</body>
+</html>

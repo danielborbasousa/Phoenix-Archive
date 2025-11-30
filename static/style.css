@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital@0;1&display=swap');
+
+:root {
+    --phoenix-blood: #4a0404;      /* Vermelho Sangue Profundo */
+    --phoenix-bright: #8a1c1c;     /* Vermelho Destaque */
+    --gold: #c5a059;               /* Dourado Militar Fosco */
+    --dark-wood: #1a0f0f;          /* Madeira Escura */
+    --void-bg: #050202;            /* Preto Fundo */
+    --text-main: #e0e0e0;
+}
+
+body {
+    background-color: var(--void-bg);
+    background-image: radial-gradient(circle at center, #1a0f0f 0%, #000000 100%);
+    color: var(--text-main);
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    overflow-x: hidden; /* Evita rolagem lateral */
+    min-height: 100vh;
+}
+
+/* =========================================
+   1. LAYOUT GERAL E DASHBOARD
+   ========================================= */
+
+/* Container padrão (Dashboard, Upload, Mídia) */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Começa do topo */
+    min-height: 100vh;
+    padding-top: 20px;
+    padding-bottom: 50px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+
+/* Área do Brasão (Topo) */
+.logo-area {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px var(--phoenix-blood));
+    animation: pulseGlow 4s infinite alternate;
+}
+
+.logo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@keyframes pulseGlow {
+    0% { filter: drop-shadow(0 0 5px var(--phoenix-blood)); }
+    100% { filter: drop-shadow(0 0 20px var(--phoenix-bright)); }
+}
+
+/* Cabeçalho de Texto */
+.header-dash {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header-dash h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    text-shadow: 0 4px 10px rgba(0,0,0,0.9);
+    letter-spacing: 4px;
+    margin: 0;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--phoenix-blood);
+    padding-bottom: 10px;
+}
+
+.header-dash p {
+    color: #888;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   2. ESTANTE DE LIVROS (BIBLIOTECA)
+   ========================================= */
+
+.library-wall {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 90%;
+    max-width: 1200px;
+    margin-top: 30px;
+    padding-bottom: 30px;
+    perspective: 1200px; /* Profundidade 3D */
+}
+
+.shelf-row {
+    display: flex;
+    align-items: flex-end;
+    height: 150px;
+    background: linear-gradient(to bottom, #1a1a1a, #0a0a0a), url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    border-bottom: 8px solid #2c1e1e;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    padding: 0 25px;
+    position: relative;
+    transform-style: preserve-3d;
+    border-radius: 4px;
+    /* Animação suave de flutuação */
+    animation: floatShelf 8s ease-in-out infinite;
+}
+
+/* Variação no balanço das prateleiras */
+.shelf-row:nth-child(even) { animation-delay: 1s; }
+.shelf-row:nth-child(odd) { animation-delay: 0s; }
+
+@keyframes floatShelf {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Os Livros */
+.book {
+    display: block;
+    width: 40px;
+    margin: 0 2px;
+    border-radius: 2px 4px 4px 2px;
+    position: relative;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+    transform-origin: bottom center;
+}
+
+/* Detalhes Dourados na lombada */
+.book::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 5px 0 rgba(255,255,255,0.2);
+}
+
+.book:hover {
+    transform: translateY(-30px) scale(1.1);
+    box-shadow: 0 0 25px var(--phoenix-bright);
+    z-index: 100;
+}
+
+/* Animações de Entrada/Saída */
+@keyframes flyIn {
+    0% { transform: translateY(-100px) rotate(10deg); opacity: 0; }
+    100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
+@keyframes vanish {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0) translateY(-50px); opacity: 0; }
+}
+
+.placing { animation: flyIn 0.6s ease-out forwards; }
+.removing { animation: vanish 0.5s ease-in forwards; }
+
+/* Botões do Dashboard */
+.media-btn {
+    background: rgba(0,0,0,0.5);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 15px 40px;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    letter-spacing: 2px;
+}
+
+.media-btn:hover {
+    background: var(--phoenix-blood);
+    box-shadow: 0 0 20px var(--phoenix-blood);
+}
+
+/* =========================================
+   3. TELAS DE LOGIN E REGISTRO (TERMINAL)
+   ========================================= */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #1a0f0f 0%, #000000 100%);
+    padding: 20px;
+}
+
+.auth-box {
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid var(--phoenix-blood);
+    border-top: 4px solid var(--phoenix-blood);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 30px rgba(74, 4, 4, 0.2);
+    position: relative;
+    text-align: center;
+}
+
+/* Canto decorativo */
+.auth-box::before {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+}
+
+.auth-logo {
+    width: 80px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(138, 28, 28, 0.5));
+}
+
+.auth-title {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.auth-subtitle {
+    color: #666;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+/* Inputs Bonitos */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--phoenix-bright);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: sans-serif;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    background: #151515;
+    border: 1px solid #333;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+    background: #1a1a1a;
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.1);
+}
+
+button {
+    background: var(--phoenix-blood);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: #5e0808;
+    box-shadow: 0 0 15px rgba(138, 28, 28, 0.6);
+}
+
+.auth-footer {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: #555;
+}
+.auth-footer a {
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.auth-footer a:hover { color: var(--gold); }
+
+/* =========================================
+   4. TELA DE UPLOAD E GALERIA
+   ========================================= */
+
+/* Estilo do painel de Upload */
+.upload-interface {
+    width: 90%;
+    max-width: 500px;
+    background: rgba(10, 10, 10, 0.95);
+    border: 2px solid var(--phoenix-blood);
+    box-shadow: 0 0 50px rgba(74, 4, 4, 0.3);
+    padding: 30px;
+    position: relative;
+    margin-top: 20px;
+}
+
+.file-drop {
+    border: 2px dashed #444;
+    padding: 30px;
+    text-align: center;
+    margin: 20px 0;
+    transition: 0.3s;
+    cursor: pointer;
+    background: rgba(255,255,255,0.02);
+}
+
+.file-drop:hover {
+    border-color: var(--gold);
+    background: rgba(197, 160, 89, 0.05);
+}
+
+/* Galeria de Mídia (Grid) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+.gallery-item {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: 0.3s;
+    position: relative;
+}
+
+.gallery-item:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+}
+
+.gallery-item img, .gallery-item video {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.item-info {
+    padding: 15px;
+    background: #0f0f0f;
+}
+
+.item-title {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-family: 'Cinzel', serif;
+}
+
+/* =========================================
+   5. UTILITÁRIOS
+   ========================================= */
+
+.flash-msg {
+    background: rgba(138, 28, 28, 0.2);
+    border-left: 3px solid red;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+    color: #ffcccc;
+    text-align: left;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--phoenix-bright); }

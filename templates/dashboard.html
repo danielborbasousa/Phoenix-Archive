@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Comando Phoenix | Acervo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <div class="container">
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='WykaserImperialStandard.webp') }}" alt="Brasão Phoenix"/>
+        </div>
+
+        <div class="header-dash">
+            <h1>ACERVO PHOENIX</h1>
+            <p>
+                {{ user.rank }} {{ user.real_name }} | 
+                Status: <strong style="color: {{ 'var(--gold)' if user.is_admin else '#888' }}">
+                    {{ 'COMANDO' if user.is_admin else 'SOLDADO' }}
+                </strong>
+            </p>
+        </div>
+
+        <div class="library-wall" id="libraryWall"></div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px; margin-bottom: 40px;">
+            
+            {% if user.is_admin %}
+                <a href="{{ url_for('upload_file') }}" style="color: var(--phoenix-bright); font-size: 0.8rem; text-decoration: none; border: 1px dashed var(--phoenix-bright); padding: 5px 15px; letter-spacing: 1px;">
+                    [ + ADICIONAR DOCUMENTO TÁTICO ]
+                </a>
+            {% endif %}
+
+            <a href="{{ url_for('media') }}" class="media-btn">ABRIR SALA DE PROJEÇÃO</a>
+
+            <a href="{{ url_for('logout') }}" style="color: #444; font-size: 0.7rem; text-decoration: none;">
+                ENCERRAR SESSÃO
+            </a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
